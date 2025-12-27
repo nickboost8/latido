@@ -1,0 +1,21 @@
+-- Instructions to create admin user via Supabase Dashboard
+-- 1. Go to Authentication > Users in Supabase Dashboard
+-- 2. Click "Add user" > "Create new user"
+-- 3. Enter email and password
+-- 4. After creation, click on the user
+-- 5. Scroll to "User Metadata" section
+-- 6. Click "Edit" and add:
+--    {
+--      "is_admin": true
+--    }
+-- 7. Save changes
+
+-- Alternative: Create via SQL (requires service role key in application)
+-- This is for reference only, actual user creation should be done via Dashboard or Auth API
+
+-- Example user metadata structure:
+-- {
+--   "is_admin": true,
+--   "name": "Admin LATIDO",
+--   "role": "admin"
+-- }
