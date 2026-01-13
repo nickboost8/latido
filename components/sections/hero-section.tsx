@@ -19,9 +19,9 @@ export function HeroSection({ content }: HeroSectionProps) {
     element?.scrollIntoView({ behavior: "smooth" })
   }
 
-  const title = content?.title || "Nos vemos para un día de Latido."
-  const subtitle = content?.subtitle || "Caballos. Música instrumental. Comida deliciosa. Cacao para cerrar."
-  const ctaText = content?.ctaText || "Reservar mi cupo"
+  const title = content?.title || "Ritmos del Corazón"
+  const subtitle = content?.subtitle || "Donde el respeto nace en el silencio del potrero"
+  const ctaText = content?.ctaText || "Reserva tu experiencia"
 
   return (
     <section className="relative h-screen w-full overflow-hidden flex items-center justify-center">
@@ -49,9 +49,9 @@ export function HeroSection({ content }: HeroSectionProps) {
           className="max-w-4xl mx-auto space-y-8"
         >
           <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl text-balance leading-tight">
-            {title.includes("Latido") ? (
+            {title.includes("Corazón") ? (
               <>
-                {title.split("Latido")[0]} <span className="text-primary italic">Latido</span>{title.split("Latido")[1]}
+                Ritmos del <span className="text-primary italic">Corazón</span>
               </>
             ) : (
               title
@@ -83,7 +83,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             </Badge>
             <Badge variant="outline" className="px-4 py-2 text-sm border-primary/30 bg-black/20 backdrop-blur">
               <Clock className="h-4 w-4 mr-2" />
-              11:00 am – 8:00 pm
+              9:00 am – 6:00 pm
             </Badge>
             <Badge variant="outline" className="px-4 py-2 text-sm border-primary/30 bg-black/20 backdrop-blur">
               <ParkingSquare className="h-4 w-4 mr-2" />

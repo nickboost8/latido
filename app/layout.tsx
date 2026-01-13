@@ -23,10 +23,10 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: "LATIDO - 3 de enero 2026 | Guatavita",
+  title: "Ritmos del Corazón - 3 de enero 2026 | Guatavita",
   description:
-    "Caballos. Música instrumental. Comida deliciosa. Cacao para cerrar. Una noche de presencia y bienestar en Guatavita.",
-  keywords: ["LATIDO", "evento", "caballos", "bienestar", "Guatavita", "Cundinamarca"],
+    "Donde el respeto nace en el silencio del potrero. Experiencia de doma racional sin violencia, contacto consciente con caballos y conexión genuina en Guatavita, Cundinamarca.",
+  keywords: ["Ritmos del Corazón", "doma racional", "caballos", "Guatavita", "Cundinamarca", "experiencia con caballos", "doma sin violencia"],
   generator: "v0.app",
   icons: {
     icon: [

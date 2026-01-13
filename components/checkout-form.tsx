@@ -35,9 +35,9 @@ export function CheckoutForm() {
 
   const formatPrice = (priceStr: string | null) => {
     if (!priceStr) return ""
-    return new Intl.NumberFormat("es-CR", {
+    return new Intl.NumberFormat("es-CO", {
       style: "currency",
-      currency: "CRC",
+      currency: "COP",
       minimumFractionDigits: 0,
     }).format(Number.parseInt(priceStr))
   }

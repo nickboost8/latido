@@ -2,28 +2,28 @@
 
 import { motion } from "framer-motion"
 import { Card } from "@/components/ui/card"
-import { Heart, Music, Sparkles, Coffee } from "lucide-react"
+import { Ear, Hand, Heart, Sparkles } from "lucide-react"
 
 const experiences = [
   {
+    icon: Ear,
+    title: "Silencio",
+    description: "La primera conversación no tiene palabras. Aprendemos a estar presentes.",
+  },
+  {
+    icon: Hand,
+    title: "Contacto",
+    description: "Descalzos, sentimos la tierra que ellos conocen. Conexión genuina.",
+  },
+  {
     icon: Heart,
-    title: "Interacción con caballos",
-    description: "Una conexión guiada y respetuosa con estos seres nobles.",
+    title: "Respeto",
+    description: "Doma racional: sin violencia, sin imposición. Solo comprensión mutua.",
   },
   {
     icon: Sparkles,
-    title: "Demostración",
-    description: "Momentos de presencia y belleza compartida.",
-  },
-  {
-    icon: Music,
-    title: "Música instrumental",
-    description: "Sonidos que te llevan adentro, con cuidado.",
-  },
-  {
-    icon: Coffee,
-    title: "Compartir de cacao",
-    description: "Un cierre cálido para integrar lo vivido.",
+    title: "Lenguaje",
+    description: "Aprendemos a escuchar lo que no se dice. El lenguaje del cuerpo.",
   },
 ]
 
@@ -38,9 +38,9 @@ export function ExperienceSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="font-serif text-4xl md:text-5xl mb-4">Lo que vas a vivir</h2>
+          <h2 className="font-serif text-4xl md:text-5xl mb-4">Los cuatro pilares</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Cuatro momentos pensados para que vuelvas a sentir.
+            La experiencia se construye sobre estos fundamentos de conexión y respeto.
           </p>
         </motion.div>
 

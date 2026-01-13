@@ -1,6 +1,6 @@
-# LATIDO - Event Landing Page
+# RITMOS DEL CORAZÓN - Event Landing Page
 
-Landing page completa para el evento LATIDO con integración Supabase.
+Landing page completa para el evento RITMOS DEL CORAZÓN con integración Supabase.
 
 ## 🚀 Estado Actual
 

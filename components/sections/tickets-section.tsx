@@ -12,11 +12,17 @@ import type { TicketType } from "@/lib/types/database"
 interface TicketsSectionProps {
   tickets: TicketType[]
   eventId: string
+  eventCapacity?: number
 }
 
-export function TicketsSection({ tickets, eventId }: TicketsSectionProps) {
+export function TicketsSection({ tickets, eventId, eventCapacity = 100 }: TicketsSectionProps) {
   const router = useRouter()
   const [transportSelections, setTransportSelections] = useState<Record<string, boolean>>({})
+
+  // Calculate total sold across all tickets (unified quota)
+  const totalSold = tickets.reduce((sum, ticket) => sum + ticket.sold, 0)
+  const available = eventCapacity - totalSold
+  const isSoldOut = available <= 0
 
   const handleTransportToggle = (ticketId: string) => {
     setTransportSelections((prev) => ({
@@ -35,9 +41,9 @@ export function TicketsSection({ tickets, eventId }: TicketsSectionProps) {
   }
 
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat("es-CR", {
+    return new Intl.NumberFormat("es-CO", {
       style: "currency",
-      currency: "CRC",
+      currency: "COP",
       minimumFractionDigits: 0,
     }).format(price)
   }
@@ -79,15 +85,31 @@ export function TicketsSection({ tickets, eventId }: TicketsSectionProps) {
         >
           <h2 className="font-serif text-4xl md:text-5xl mb-4">Reserva tu cupo</h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {tickets.length} {tickets.length === 1 ? "forma" : "formas"} de vivir Latido. Elige la que te llame.
+            Dos experiencias para conectar con los caballos. Elige según tu nivel.
           </p>
+          {/* Global availability indicator */}
+          <div className="mt-6">
+            <Badge
+              variant="outline"
+              className={`px-4 py-2 text-base ${
+                isSoldOut
+                  ? "border-red-500 text-red-500"
+                  : available <= 3
+                    ? "border-yellow-500 text-yellow-500"
+                    : "border-green-500 text-green-500"
+              }`}
+            >
+              {isSoldOut ? "Evento agotado" : `${available} de ${eventCapacity} cupos disponibles`}
+            </Badge>
+          </div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {tickets.map((ticket, index) => {
             const availability = getAvailability(ticket)
-            const isAvailable = ticket.quota > ticket.sold
+            const isAvailable = !isSoldOut // Use global availability
             const isPopular = index === 1 // Second ticket is popular
+            const hasTransportOption = ticket.price_with_transport > ticket.price_without_transport
 
             return (
               <motion.div
@@ -120,8 +142,8 @@ export function TicketsSection({ tickets, eventId }: TicketsSectionProps) {
                     <p className="text-muted-foreground text-sm">{ticket.description}</p>
                   </div>
 
-                  {/* Transport Toggle */}
-                  {isAvailable && (
+                  {/* Transport Toggle - only show if transport option is available */}
+                  {isAvailable && hasTransportOption && (
                     <div className="mb-6">
                       <button
                         onClick={() => handleTransportToggle(ticket.id)}
@@ -140,7 +162,7 @@ export function TicketsSection({ tickets, eventId }: TicketsSectionProps) {
                             {transportSelections[ticket.id] && <Check className="h-3 w-3 text-primary-foreground" />}
                           </div>
                           <Bus className="h-5 w-5 text-primary" />
-                          <span className="font-medium">Transporte desde San José</span>
+                          <span className="font-medium">Transporte incluido</span>
                         </div>
                       </button>
                     </div>

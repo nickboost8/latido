@@ -97,9 +97,9 @@ export default function AdminDashboard() {
   }
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("es-CR", {
+    return new Intl.NumberFormat("es-CO", {
       style: "currency",
-      currency: "CRC",
+      currency: "COP",
       minimumFractionDigits: 0,
     }).format(amount)
   }
@@ -170,7 +170,7 @@ export default function AdminDashboard() {
             <div>
               <h2 className="font-serif text-2xl mb-1">{event.name}</h2>
               <p className="text-muted-foreground">
-                {new Date(event.date).toLocaleDateString("es-CR", {
+                {new Date(event.date).toLocaleDateString("es-CO", {
                   weekday: "long",
                   year: "numeric",
                   month: "long",

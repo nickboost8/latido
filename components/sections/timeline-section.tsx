@@ -5,29 +5,39 @@ import { Card } from "@/components/ui/card"
 
 const timeline = [
   {
-    time: "11:00",
-    title: "Bienvenida",
-    description: "Llegada y reconocimiento del espacio",
+    time: "09:00",
+    title: "Bienvenida y círculo de intención",
+    description: "Llegada, reconocimiento del espacio y conexión con el grupo",
   },
   {
-    time: "11:30",
-    title: "Encuentro con caballos",
-    description: "Interacción guiada y respetuosa",
+    time: "10:00",
+    title: "El silencio del potrero",
+    description: "Observación consciente de los caballos en su entorno natural",
+  },
+  {
+    time: "12:00",
+    title: "Contacto descalzo guiado",
+    description: "Primera aproximación respetuosa, sintiendo la tierra que ellos conocen",
   },
   {
     time: "14:00",
-    title: "Demostración",
-    description: "Momentos de belleza y presencia",
+    title: "Demostración de doma racional",
+    description: "Técnicas sin violencia, lenguaje corporal y comprensión mutua",
   },
   {
-    time: "16:00",
-    title: "Música y comida",
-    description: "Compartir en comunidad",
+    time: "15:30",
+    title: "Refrigerio y reflexión",
+    description: "Momento de integración y compartir en comunidad",
   },
   {
-    time: "19:00",
-    title: "Cacao y cierre",
-    description: "Integración y despedida cálida",
+    time: "16:30",
+    title: "Práctica de monta consciente",
+    description: "Experiencia práctica según nivel de cada participante",
+  },
+  {
+    time: "18:00",
+    title: "Cierre y compartir",
+    description: "Reflexión final y despedida",
   },
 ]
 
@@ -43,7 +53,7 @@ export function TimelineSection() {
           className="text-center mb-16"
         >
           <h2 className="font-serif text-4xl md:text-5xl mb-4">El día</h2>
-          <p className="text-muted-foreground text-lg">Cinco momentos para volver a ti.</p>
+          <p className="text-muted-foreground text-lg">Un recorrido de conexión y aprendizaje con los caballos.</p>
         </motion.div>
 
         <div className="relative">

@@ -11,9 +11,9 @@ interface NarrativeSectionProps {
 }
 
 export function NarrativeSection({ content }: NarrativeSectionProps) {
-  const title = content?.title || "Latido"
-  const description = content?.description || "El corazón sabe cosas que la mente olvida. Esta noche es para escucharlo de nuevo, sin prisa, sin promesas grandiosas. Solo presencia, caballos, música, comida honesta y el calor del cacao al final."
-  const quote = content?.quote || "Ven cómodo. Ven presente. Cupos contados, para que se sienta de verdad."
+  const title = content?.title || "Ritmos del Corazón"
+  const description = content?.description || "En el silencio del potrero es donde comienza la verdadera conversación. Sin palabras, sin imposiciones, solo presencia. Aquí aprenderás que el respeto con los caballos nace cuando dejamos de hablar y empezamos a escuchar.\n\nLa doma racional es el camino: sin violencia, sin fuerza, solo comprensión. Descalzos sobre la tierra que ellos conocen, aprenderemos su lenguaje, el lenguaje del cuerpo, de la paciencia, del tiempo que no corre."
+  const quote = content?.quote || '"Ahí arranca el respeto, en el silencio del potrero."'
 
   return (
     <section className="py-24 px-4 relative overflow-hidden">

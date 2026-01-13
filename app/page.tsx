@@ -69,6 +69,7 @@ const FALLBACK_TICKETS = [
 export default async function HomePage() {
   const event = await getActiveEvent()
   const eventId = event?.id || FALLBACK_EVENT_ID
+  const eventCapacity = event?.capacity || 12 // Default to 12 for Ritmos del Corazón
 
   const tickets = event ? await getActiveTickets(event.id) : []
   const finalTickets = tickets.length > 0 ? tickets : FALLBACK_TICKETS
@@ -89,7 +90,7 @@ export default async function HomePage() {
       <ExperienceSection />
       <NarrativeSection content={narrativeContent} />
       <TimelineSection />
-      <TicketsSection tickets={finalTickets} eventId={eventId} />
+      <TicketsSection tickets={finalTickets} eventId={eventId} eventCapacity={eventCapacity} />
       <TransportSection />
       <GallerySection />
       <FAQSection faqData={faqData} />

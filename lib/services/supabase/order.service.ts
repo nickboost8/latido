@@ -4,7 +4,7 @@ import type { Order, Attendee } from "@/lib/types/database"
 function generateOrderNumber(): string {
   const timestamp = Date.now().toString(36).toUpperCase()
   const random = Math.random().toString(36).substring(2, 6).toUpperCase()
-  return `LATIDO-${timestamp}-${random}`
+  return `RITMOS-${timestamp}-${random}`
 }
 
 function generateQRCode(orderNumber: string, attendeeEmail: string): string {
@@ -20,8 +20,40 @@ export async function createOrder(orderData: {
   withTransport: boolean
   totalAmount: number
   couponCode?: string
-}): Promise<{ order: Order; attendee: Attendee } | null> {
+}): Promise<{ order: Order; attendee: Attendee; error?: string } | null> {
   const supabase = await createServerClient()
+
+  // STEP 1: Validate unified quota (12 people total)
+  // Get event capacity
+  const { data: event, error: eventError } = await supabase
+    .from("events")
+    .select("capacity")
+    .eq("id", orderData.eventId)
+    .single()
+
+  if (eventError || !event) {
+    console.error("[v0] Error fetching event:", eventError)
+    return null
+  }
+
+  // Get all tickets for this event and sum the sold count
+  const { data: tickets, error: ticketsError } = await supabase
+    .from("ticket_types")
+    .select("sold")
+    .eq("event_id", orderData.eventId)
+
+  if (ticketsError) {
+    console.error("[v0] Error fetching tickets:", ticketsError)
+    return null
+  }
+
+  const totalSold = tickets?.reduce((sum, ticket) => sum + (ticket.sold || 0), 0) || 0
+
+  // Validate capacity
+  if (totalSold >= event.capacity) {
+    console.log("[v0] Event sold out:", { totalSold, capacity: event.capacity })
+    return { order: null as any, attendee: null as any, error: "Evento agotado. No quedan cupos disponibles." }
+  }
 
   const orderNumber = generateOrderNumber()
 
