@@ -4,70 +4,78 @@ Landing page completa para el evento RITMOS DEL CORAZÓN con integración Supaba
 
 ## 🚀 Estado Actual
 
-El sitio está funcionando con **datos de demostración** mientras configuras Supabase. Para activar la funcionalidad completa con base de datos real, sigue las instrucciones en `SETUP_INSTRUCCIONES.md`.
+✅ **Código actualizado a RITMOS DEL CORAZÓN** (rama: `feature/ritmos-del-corazon`)
+
+Para activar completamente el sitio, sigue las instrucciones en **`CONFIGURACION_RITMOS.md`**:
+1. Ejecutar script SQL de actualización
+2. Configurar Supabase Storage
+3. Subir media assets desde panel admin
 
 ## ⚡ Funcionalidades
 
 ### Público (Landing Page)
-- ✅ Hero con video y animaciones
-- ✅ Secciones de experiencia y narrativa
-- ✅ Timeline del evento (11:00 am - 8:00 pm)
-- ✅ Sistema de tickets con selector de transporte
-- ✅ Galería multimedia
-- ✅ FAQ dinámica
+- ✅ Hero con video y animaciones (9:00 am - 6:00 pm)
+- ✅ Narrativa de doma racional y respeto con caballos
+- ✅ Experience Section con 4 pilares: Silencio, Contacto, Respeto, Lenguaje
+- ✅ Timeline del evento con 7 momentos (9:00-18:00)
+- ✅ Sistema de tickets con cupos unificados (12 personas totales)
+- ✅ Selector de transporte configurable (actualmente desactivado)
+- ✅ Galería multimedia desde Supabase Storage
+- ✅ FAQ con 8 preguntas sobre doma racional
 - ✅ Formulario de captación WhatsApp
 - ✅ Reproductor de música flotante
 - ✅ CTA sticky con scroll
 
 ### Flujo de Compra
-- ✅ Checkout con validación completa
+- ✅ Checkout con validación completa (formato COP)
+- ✅ Validación de cupos unificados (máximo 12 personas)
 - ✅ Integración con Supabase (crear órdenes reales)
+- ✅ Generación de número de orden: RITMOS-XXXXX-XXXX
 - ✅ Página de confirmación con QR code
-- ✅ Kit de bienvenida digital
+- ✅ Kit de bienvenida digital personalizado
 - ✅ Estados de pago diferenciados
 
 ### Panel de Administración (`/admin`)
 - ✅ Autenticación con Supabase Auth
-- ✅ Dashboard con KPIs en tiempo real
-- ✅ Gestión completa de eventos
-- ✅ CRUD de tickets
-- ✅ Gestión de ventas y órdenes
-- ✅ Sistema de asistentes con check-in
-- ✅ Gestión de cupones
-- ✅ Administración de contenido
-- ✅ Gestión de media assets
+- ✅ Dashboard con KPIs en tiempo real y contador de cupos globales
+- ✅ Gestión completa de eventos (fecha, ubicación, capacidad unificada)
+- ✅ CRUD de tickets con configuración de transporte
+- ✅ Gestión de ventas y órdenes (formato COP)
+- ✅ Sistema de asistentes con check-in QR
+- ✅ Gestión de cupones de descuento
+- ✅ Administración de contenido dinámico (Hero, Narrative, FAQ)
+- ✅ Gestión de media assets con upload a Supabase Storage
 
-## 🔧 Configuración Necesaria
+## 🔧 Configuración para RITMOS DEL CORAZÓN
 
-### 1. Ejecutar Scripts SQL (IMPORTANTE)
+**⚠️ IMPORTANTE:** Si ya ejecutaste los scripts iniciales (001-004), ahora necesitas actualizar a RITMOS DEL CORAZÓN.
 
-El sitio actualmente usa datos de demostración. Para activar Supabase:
+Ver guía completa en: **`CONFIGURACION_RITMOS.md`**
 
-1. Ve a tu proyecto en [Supabase Dashboard](https://supabase.com/dashboard)
-2. Abre el **SQL Editor**
-3. Ejecuta los scripts en este orden:
-   - `scripts/001_create_tables.sql`
-   - `scripts/002_setup_rls.sql`
-   - `scripts/003_seed_data.sql`
-   - `scripts/004_helper_functions.sql`
+### Pasos Rápidos:
 
-Ver instrucciones detalladas en `SETUP_INSTRUCCIONES.md`
+1. **Ejecutar script de actualización:**
+   - Ve a Supabase SQL Editor
+   - Ejecuta `scripts/005_update_ritmos_corazon.sql`
 
-### 2. Crear Usuario Admin
+2. **Configurar Supabase Storage:**
+   - Crea bucket público `event-media`
+   - Configura políticas de acceso (ver CONFIGURACION_RITMOS.md)
 
-1. Ve a **Authentication > Users** en Supabase
-2. Crea un nuevo usuario
-3. Edita el usuario y agrega en **User Metadata**:
-   ```json
-   {
-     "is_admin": true,
-     "name": "Admin LATIDO"
-   }
-   ```
+3. **Subir media assets:**
+   - Accede a `/admin/media`
+   - Sube tus imágenes/videos de caballos con las keys especificadas
 
-### 3. Actualizar app/page.tsx (Después de ejecutar scripts)
+### Si es tu primera vez configurando:
 
-Una vez que hayas ejecutado todos los scripts SQL, descomenta el código en `app/page.tsx` para usar datos reales de Supabase en lugar de los datos de fallback.
+Ejecuta los scripts base primero:
+1. `scripts/001_create_tables.sql`
+2. `scripts/002_setup_rls.sql`
+3. `scripts/003_seed_data.sql`
+4. `scripts/004_helper_functions.sql`
+5. `scripts/005_update_ritmos_corazon.sql` ← **Actualiza a RITMOS**
+
+Y luego crea tu usuario admin con `is_admin: true` en user metadata.
 
 ## 🗂️ Estructura del Proyecto
 
